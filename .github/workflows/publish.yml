@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['*-models-v*.json', 'publish.py', '.github/workflows/publish.yml']
+    paths: ['*-models-v*.json', 'publish.py', 'verify_downloads.py', '.github/workflows/publish.yml']
 concurrency: model-publication
 permissions:
   contents: write
@@ -23,3 +23,5 @@ jobs:
             tag=${file%.json}
             python3 publish.py "$tag"
           done
+      - name: Check anonymous downloads and byte ranges
+        run: python3 verify_downloads.py
