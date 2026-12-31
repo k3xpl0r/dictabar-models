@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['*-models-v1.json', 'publish.py', '.github/workflows/publish.yml']
+    paths: ['*-models-v*.json', 'publish.py', '.github/workflows/publish.yml']
 concurrency: model-publication
 permissions:
   contents: write
@@ -19,9 +19,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for file in *-models-v1.json; do
+          for file in *-models-v*.json; do
             tag=${file%.json}
-            if ! gh release view "$tag" >/dev/null 2>&1; then
-              python3 publish.py "$tag"
-            fi
+            python3 publish.py "$tag"
           done

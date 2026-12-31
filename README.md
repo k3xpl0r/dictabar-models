@@ -15,3 +15,9 @@ Firefox Translations models © Mozilla and contributors, mirrored unchanged from
 - [TinyASR English](https://huggingface.co/JustACluelessKidAtSchool/TinyASR-en-sherpa-onnx) by JustACluelessKidAtSchool uses the [GNU General Public License v3](licenses/TinyASR-GPL.txt). The [conversion source](https://huggingface.co/JustACluelessKidAtSchool/TinyASR-en-sherpa-onnx/blob/main/export_sherpa_onnx.py) uses [Telegram's checkpoint](https://huggingface.co/TelegramMessenger/TinyASR/tree/7a22af6ecb5b28aab96afb92be6b528b079a4d7d/checkpoints/float32/en-ru-uk).
 - [SraVaani](https://huggingface.co/ARTPARK-IISc/SraVaani-1.5) by ARTPARK-IISc uses [SumanthBolle's conversion](https://huggingface.co/SumanthBolle/SraVaani-1.5-sherpa-onnx-int8) repacked as a single file. See [MIT license](licenses/SraVaani-1.5.txt).
 - [GTCRN](https://github.com/Xiaobin-Rong/gtcrn) uses the [MIT license](licenses/GTCRN.txt). [SenseVoice Small](https://github.com/FunAudioLLM/SenseVoice) by Alibaba Group uses the [FunASR model license](licenses/FunASR.txt).
+
+## Publishing a new version
+
+Add a manifest named `<family>-models-v<number>.json` on the main branch with its license notices. Each filename must be unique within the release. List source URLs in concatenation order and specify the byte count and SHA-256 digest of the complete file.
+
+GitHub Actions downloads the files, checks them, and stages them in a draft. It publishes only when every uploaded file matches the manifest. To resume a failed upload, run **Publish verified models** again. Published versions stay unchanged. Update the app catalog after verifying the public release.
