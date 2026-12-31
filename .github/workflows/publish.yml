@@ -2,7 +2,8 @@ name: Publish verified models
 on:
   push:
     branches: [main]
-    paths: ['*-models-v1.json']
+    paths: ['*-models-v1.json', 'publish.py', '.github/workflows/publish.yml']
+concurrency: model-publication
 permissions:
   contents: write
 jobs:
