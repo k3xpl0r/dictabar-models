@@ -1,0 +1,25 @@
+name: Publish verified models
+on:
+  push:
+    branches: [main]
+    paths: ['*-models-v1.json']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish new manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in *-models-v1.json; do
+            tag=${file%.json}
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              python3 publish.py "$tag"
+            fi
+          done
