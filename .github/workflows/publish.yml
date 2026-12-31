@@ -1,5 +1,6 @@
 name: Publish verified models
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['*-models-v1.json', 'publish.py', '.github/workflows/publish.yml']
@@ -11,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Publish new manifests
